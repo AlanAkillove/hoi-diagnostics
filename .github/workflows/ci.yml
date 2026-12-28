@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package (and optional test cross-check)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          python -m pip install scikit-learn
+      - name: Run test suite
+        run: python -m unittest discover -s tests -v
+      - name: Synthetic demo smoke test
+        run: |
+          hoi-diag demo --output demo_output
+          test -f demo_output/report.html
+          test -f demo_output/output/summary.json
+      - name: Budget command smoke test
+        run: |
+          hoi-diag budget \
+            --gt demo_output/data/ground_truth.json \
+            --pred demo_output/data/predictions.json \
+            --taxonomy demo_output/data/taxonomy.json \
+            --output demo_budget --budgets 1,3,ALL --no-figures
+          test -f demo_budget/budget_metrics.csv

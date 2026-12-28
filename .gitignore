@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+_env/
+
+# Internal working area (recovery materials, local experiments, local reports)
+_internal/
+
+# Local demo outputs
+demo_output/

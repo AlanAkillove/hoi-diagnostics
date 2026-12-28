@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "HOI-Diagnostics (hoi-diag): a diagnostic toolkit for Human-Object Interaction predictions"
+version: "0.1.0"
+date-released: "2026-12-28"
+license: MIT
+authors:
+  - name: "AlanAkillove"
+keywords:
+  - human-object interaction
+  - HOI
+  - HICO-DET
+  - error analysis
+  - evaluation
+  - diagnostics
+abstract: >-
+  hoi-diag is a CPU-first diagnostic toolkit for Human-Object Interaction predictions.
+  It assigns every non-null prediction to one of seven error types (TP, human_box,
+  object_box, both_boxes, association, interaction, duplicate; missed GT is tracked
+  on the ground-truth side), reports geometric coverage, conditional action ranking
+  and conditional multi-label action metrics with explicit denominators, provides a
+  per-image prediction budget sweep, and renders a self-contained HTML report.
+  It does not compute official HICO-DET detection mAP and bundles no data, weights
+  or third-party code.

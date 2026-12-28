@@ -1,0 +1,43 @@
+{
+  "name": "hoi-diag synthetic demo taxonomy",
+  "objects": [
+    "person",
+    "cup",
+    "chair",
+    "laptop",
+    "dog"
+  ],
+  "actions": [
+    "hold",
+    "sit_on",
+    "type_on",
+    "walk",
+    "drink",
+    "no_interaction"
+  ],
+  "human_category": "person",
+  "null_action": "no_interaction",
+  "legal_actions": {
+    "person": [
+      "hold",
+      "no_interaction"
+    ],
+    "cup": [
+      "hold",
+      "drink",
+      "no_interaction"
+    ],
+    "chair": [
+      "sit_on",
+      "no_interaction"
+    ],
+    "laptop": [
+      "type_on",
+      "no_interaction"
+    ],
+    "dog": [
+      "walk",
+      "no_interaction"
+    ]
+  }
+}

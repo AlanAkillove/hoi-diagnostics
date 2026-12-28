@@ -1,0 +1,301 @@
+{
+  "predictions": [
+    {
+      "image_id": "img_01",
+      "pair_id": "img01_p0",
+      "human_bbox": [
+        80,
+        90,
+        240,
+        430
+      ],
+      "object_bbox": [
+        300,
+        300,
+        330,
+        335
+      ],
+      "object_category": "cup",
+      "action_scores": {
+        "hold": 0.82,
+        "drink": 0.21,
+        "no_interaction": 0.04
+      },
+      "raw_action_scores": {
+        "hold": 0.55,
+        "drink": 0.3,
+        "sit_on": 0.6,
+        "type_on": 0.02,
+        "walk": 0.01,
+        "no_interaction": 0.03
+      }
+    },
+    {
+      "image_id": "img_02",
+      "pair_id": "img02_p0",
+      "human_bbox": [
+        420,
+        100,
+        560,
+        400
+      ],
+      "object_bbox": [
+        330,
+        300,
+        390,
+        370
+      ],
+      "object_category": "cup",
+      "action_scores": {
+        "hold": 0.72,
+        "drink": 0.18,
+        "no_interaction": 0.02
+      },
+      "raw_action_scores": {
+        "hold": 0.7,
+        "drink": 0.25,
+        "sit_on": 0.05,
+        "type_on": 0.04,
+        "walk": 0.03,
+        "no_interaction": 0.02
+      }
+    },
+    {
+      "image_id": "img_03",
+      "pair_id": "img03_p0",
+      "human_bbox": [
+        90,
+        90,
+        250,
+        430
+      ],
+      "object_bbox": [
+        500,
+        320,
+        560,
+        390
+      ],
+      "object_category": "cup",
+      "action_scores": {
+        "hold": 0.66,
+        "drink": 0.14,
+        "no_interaction": 0.02
+      },
+      "raw_action_scores": {
+        "hold": 0.64,
+        "drink": 0.2,
+        "sit_on": 0.04,
+        "type_on": 0.03,
+        "walk": 0.02,
+        "no_interaction": 0.02
+      }
+    },
+    {
+      "image_id": "img_04",
+      "pair_id": "img04_p0",
+      "human_bbox": [
+        420,
+        100,
+        560,
+        400
+      ],
+      "object_bbox": [
+        500,
+        320,
+        560,
+        390
+      ],
+      "object_category": "cup",
+      "action_scores": {
+        "hold": 0.61,
+        "drink": 0.09,
+        "no_interaction": 0.02
+      },
+      "raw_action_scores": {
+        "hold": 0.58,
+        "drink": 0.15,
+        "sit_on": 0.05,
+        "type_on": 0.02,
+        "walk": 0.02,
+        "no_interaction": 0.02
+      }
+    },
+    {
+      "image_id": "img_05",
+      "pair_id": "img05_p0",
+      "human_bbox": [
+        60,
+        80,
+        200,
+        420
+      ],
+      "object_bbox": [
+        520,
+        310,
+        580,
+        370
+      ],
+      "object_category": "cup",
+      "action_scores": {
+        "hold": 0.77,
+        "drink": 0.12,
+        "no_interaction": 0.03
+      },
+      "raw_action_scores": {
+        "hold": 0.74,
+        "drink": 0.16,
+        "sit_on": 0.05,
+        "type_on": 0.02,
+        "walk": 0.02,
+        "no_interaction": 0.03
+      }
+    },
+    {
+      "image_id": "img_05",
+      "pair_id": "img05_p1",
+      "human_bbox": [
+        360,
+        80,
+        500,
+        420
+      ],
+      "object_bbox": [
+        220,
+        310,
+        280,
+        370
+      ],
+      "object_category": "cup",
+      "action_scores": {
+        "hold": 0.51,
+        "drink": 0.08,
+        "no_interaction": 0.02
+      },
+      "raw_action_scores": {
+        "hold": 0.49,
+        "drink": 0.12,
+        "sit_on": 0.07,
+        "type_on": 0.03,
+        "walk": 0.02,
+        "no_interaction": 0.02
+      }
+    },
+    {
+      "image_id": "img_06",
+      "pair_id": "img06_p0",
+      "human_bbox": [
+        100,
+        90,
+        260,
+        430
+      ],
+      "object_bbox": [
+        310,
+        300,
+        370,
+        370
+      ],
+      "object_category": "cup",
+      "action_scores": {
+        "hold": 0.12,
+        "drink": 0.88,
+        "no_interaction": 0.03
+      },
+      "raw_action_scores": {
+        "hold": 0.95,
+        "drink": 0.88,
+        "sit_on": 0.02,
+        "type_on": 0.01,
+        "walk": 0.01,
+        "no_interaction": 0.03
+      }
+    },
+    {
+      "image_id": "img_07",
+      "prediction_id": "img07_a",
+      "human_bbox": [
+        80,
+        100,
+        240,
+        430
+      ],
+      "object_bbox": [
+        300,
+        320,
+        360,
+        390
+      ],
+      "object_category": "cup",
+      "action": "hold",
+      "score": 0.9
+    },
+    {
+      "image_id": "img_07",
+      "prediction_id": "img07_b",
+      "human_bbox": [
+        80,
+        100,
+        240,
+        430
+      ],
+      "object_bbox": [
+        300,
+        320,
+        360,
+        390
+      ],
+      "object_category": "cup",
+      "action": "hold",
+      "score": 0.8
+    },
+    {
+      "image_id": "img_08",
+      "pair_id": "img08_p0",
+      "human_bbox": [
+        70,
+        90,
+        230,
+        430
+      ],
+      "object_bbox": [
+        280,
+        310,
+        340,
+        380
+      ],
+      "object_category": "cup",
+      "action_scores": {
+        "hold": 0.8,
+        "drink": 0.35,
+        "no_interaction": 0.05
+      },
+      "raw_action_scores": {
+        "hold": 0.7,
+        "drink": 0.45,
+        "sit_on": 0.06,
+        "type_on": 0.03,
+        "walk": 0.02,
+        "no_interaction": 0.05
+      }
+    },
+    {
+      "image_id": "img_09",
+      "prediction_id": "img09_a",
+      "human_bbox": [
+        100,
+        100,
+        260,
+        420
+      ],
+      "object_bbox": [
+        360,
+        300,
+        480,
+        410
+      ],
+      "object_category": "dog",
+      "action": "walk",
+      "score": 0.7
+    }
+  ]
+}
