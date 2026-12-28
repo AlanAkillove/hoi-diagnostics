@@ -107,6 +107,10 @@ Files: `src/hoi_diag/budget.py`, `src/hoi_diag/cli.py` (`hoi-diag budget`), figu
 * Optional image-level paired bootstrap (`--bootstrap B --seed S`): the same resampled image indices are
   reused across budgets (paired); percentile intervals are reported for precision/recall/F1/image coverage
   and paired differences against `ALL` when `ALL` is among the budgets.
+  Each draw uses the sum of TP + FN for recall and the number of sampled images with
+  non-null GT for image coverage, counting repeats. Delta fields average paired differences
+  over valid draws. Zero denominators exclude that draw for the affected metric only.
+  With no valid draws, the estimate and interval are undefined (null).
 * Typed error messages for invalid budgets (`0`, duplicates, non-integers). Caveats embedded in the output:
   K is not an inference acceleration; the F1-maximising K is a descriptive property of the supplied score
   distribution, not a deployment recommendation; none of these numbers is detection mAP.

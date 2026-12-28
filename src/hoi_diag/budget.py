@@ -168,8 +168,14 @@ def run_budget_analysis(
     tp_all = all_cls.counts["TP"]
     all_row = None
 
-    rng = np.random.default_rng(seed) if bootstrap else None
-    boot_idx = rng.integers(0, len(image_ids), size=(bootstrap, len(image_ids))) if bootstrap and image_ids else None
+    gt_arr = np.array([gt_by_image.get(img, 0) for img in image_ids], dtype=np.float64)
+    if bootstrap:
+        rng = np.random.default_rng(seed)
+        boot_idx = rng.integers(0, max(1, len(image_ids)), size=(bootstrap, len(image_ids)))
+        # Resample denominators with the same multiplicities as the numerators.
+        sampled_gt = gt_arr[boot_idx]
+        b_gt = sampled_gt.sum(axis=1)
+        b_eligible = (sampled_gt > 0).sum(axis=1)
 
     rows_out: list[dict[str, Any]] = []
     breakdown: list[dict[str, Any]] = []
@@ -191,7 +197,7 @@ def run_budget_analysis(
         row["prefix_label_mismatches_vs_all"] = prefix_mismatch
         kept_arr = np.array([per_image_kept.get(img, 0) for img in image_ids], dtype=np.float64)
         tp_arr = np.array([per_image_tp.get(img, 0) for img in image_ids], dtype=np.float64)
-        fn_arr = np.array([gt_by_image.get(img, 0) for img in image_ids], dtype=np.float64) - tp_arr
+        fn_arr = gt_arr - tp_arr
         has_tp_arr = (tp_arr > 0).astype(np.float64)
         per_budget_arrays[K] = dict(kept=kept_arr, tp=tp_arr, fn=fn_arr, has_tp=has_tp_arr)
         if bootstrap:
@@ -200,10 +206,10 @@ def run_budget_analysis(
             b_fn = fn_arr[boot_idx].sum(axis=1)
             with np.errstate(divide="ignore", invalid="ignore"):
                 b_prec = np.where(b_kept > 0, b_tp / b_kept, np.nan)
-                b_rec = (b_tp / n_gt_nonnull) if n_gt_nonnull else np.full(bootstrap, np.nan)
+                b_rec = np.where(b_gt > 0, b_tp / b_gt, np.nan)
                 denom_f1 = 2 * b_tp + (b_kept - b_tp) + b_fn
                 b_f1 = np.where(denom_f1 > 0, 2 * b_tp / denom_f1, np.nan)
-                b_cov = (has_tp_arr[boot_idx].sum(axis=1) / images_with_gt) if images_with_gt else np.full(bootstrap, np.nan)
+                b_cov = np.where(b_eligible > 0, has_tp_arr[boot_idx].sum(axis=1) / b_eligible, np.nan)
             row["precision_ci_low"], row["precision_ci_high"] = _ci(b_prec)
             row["recall_ci_low"], row["recall_ci_high"] = _ci(b_rec)
             row["f1_ci_low"], row["f1_ci_high"] = _ci(b_f1)
@@ -236,20 +242,17 @@ def run_budget_analysis(
         r_kept = ref["kept"][boot_idx].sum(axis=1); r_tp = ref["tp"][boot_idx].sum(axis=1); r_fn = ref["fn"][boot_idx].sum(axis=1)
         for row in rows_out:
             cur = per_budget_arrays[row["budget"]]
-            if row["budget"] == "ALL":
-                row.update(delta_precision_vs_all=0.0, delta_precision_ci_low=0.0, delta_precision_ci_high=0.0,
-                           delta_recall_vs_all=0.0, delta_recall_ci_low=0.0, delta_recall_ci_high=0.0,
-                           delta_f1_vs_all=0.0, delta_f1_ci_low=0.0, delta_f1_ci_high=0.0)
-                continue
             b_kept = cur["kept"][boot_idx].sum(axis=1); b_tp = cur["tp"][boot_idx].sum(axis=1); b_fn = cur["fn"][boot_idx].sum(axis=1)
             with np.errstate(divide="ignore", invalid="ignore"):
                 d_prec = b_tp / b_kept - r_tp / r_kept
-                d_rec = (b_tp - r_tp) / n_gt_nonnull if n_gt_nonnull else np.full(bootstrap, np.nan)
+                d_rec = np.where(b_gt > 0, (b_tp - r_tp) / b_gt, np.nan)
                 d_f1 = (2 * b_tp / (2 * b_tp + (b_kept - b_tp) + b_fn)
                         - 2 * r_tp / (2 * r_tp + (r_kept - r_tp) + r_fn))
-            lo, hi = _ci(d_prec); row["delta_precision_vs_all"] = float(np.nanmean(d_prec)); row["delta_precision_ci_low"], row["delta_precision_ci_high"] = lo, hi
-            lo, hi = _ci(d_rec); row["delta_recall_vs_all"] = float(np.nanmean(d_rec)); row["delta_recall_ci_low"], row["delta_recall_ci_high"] = lo, hi
-            lo, hi = _ci(d_f1); row["delta_f1_vs_all"] = float(np.nanmean(d_f1)); row["delta_f1_ci_low"], row["delta_f1_ci_high"] = lo, hi
+            for metric, delta in (("precision", d_prec), ("recall", d_rec), ("f1", d_f1)):
+                key = f"delta_{metric}"
+                valid = delta[np.isfinite(delta)]
+                row[key + "_vs_all"] = float(valid.mean()) if valid.size else None
+                row[key + "_ci_low"], row[key + "_ci_high"] = _ci(valid)
 
     if all_row is None:
         per_image_kept = {}

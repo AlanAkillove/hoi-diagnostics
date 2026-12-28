@@ -2,11 +2,14 @@
 
 **找出人–物交互检测器在哪一步出错。**
 
-输入预测结果与真值，`hoi-diag` 区分定位、配对和动作错误，并分析每张图保留多少条预测会怎样影响结果。
+工具仅需 CPU、NumPy 和 Matplotlib。输入预测结果与真值，`hoi-diag` 区分定位、配对和动作错误，并分析每张图保留多少条预测会怎样影响结果。
 
-`Python 3.10–3.12` · `CPU only` · `NumPy` · `Matplotlib` · [MIT](LICENSE)
+[![CI](https://github.com/AlanAkillove/hoi-diagnostics/actions/workflows/ci.yml/badge.svg)](https://github.com/AlanAkillove/hoi-diagnostics/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.10–3.12-3157B7)
+[![License](https://img.shields.io/github/license/AlanAkillove/hoi-diagnostics)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/AlanAkillove/hoi-diagnostics)](https://github.com/AlanAkillove/hoi-diagnostics/releases/latest)
 
-[快速开始](#快速开始) · [示例报告](#示例报告) · [案例研究](#案例研究) · [文档](#文档) · [English](README.md)
+[快速开始](#快速开始) · [示例报告](https://alanakillove.github.io/hoi-diagnostics/) · [案例研究](#案例研究) · [文档](#文档) · [English](README.md)
 
 ![Two people, two cups, correct boxes and swapped pairings](assets/figures/overview.png)
 
@@ -14,7 +17,7 @@
 
 在 512 张 HICO-DET 训练来源图像上，每图保留得分最高的 **3 条**非空预测，仅留下 **0.59% 的预测**，却保留了 **55.8% 的真阳性**。micro F1 在这一档达到峰值 **0.4238**（95% CI 0.395–0.454）。
 
-<a href="assets/case_studies/prediction_budget/precision_recall_curve.png"><img width="49%" alt="Precision, recall and F1 by budget" src="assets/case_studies/prediction_budget/precision_recall_curve.png"></a> <a href="assets/case_studies/prediction_budget/error_composition_by_budget.png"><img width="49%" alt="Outcome shares at eight budgets" src="assets/case_studies/prediction_budget/error_composition_by_budget.png"></a>
+![Precision, recall and F1 by budget](assets/case_studies/prediction_budget/precision_recall_curve.png)
 
 UPT-R50 已接触过这些训练来源。最佳预算会随检测器和数据集变化。截断只减少输出量，不会加速推理。
 
@@ -33,6 +36,19 @@ hoi-diag demo --output demo_output
 hoi-diag diagnose --gt examples/synthetic/ground_truth.json --pred examples/synthetic/predictions.json --taxonomy examples/synthetic/taxonomy.json --output my_report
 ```
 
+### Python API
+
+```python
+from hoi_diag import load_ground_truth, load_predictions, load_taxonomy, run_diagnosis
+
+tax = load_taxonomy("examples/synthetic/taxonomy.json")
+gt = load_ground_truth("examples/synthetic/ground_truth.json", tax)
+pred = load_predictions("examples/synthetic/predictions.json", tax)
+print(run_diagnosis(gt, pred, tax)["summary"]["detection_metrics"]["tp"])  # 5
+```
+
+[UPT 输出转换示例](examples/integrations/upt/)
+
 ## 诊断能力
 
 每条非空预测属于 **7 类预测结果（1 类正确预测与 6 类错误）** 之一。首次正确匹配真值的预测为 TP。其余分为人框、物框、双框、配对、动作和重复预测错误。漏检单独按真值统计。
@@ -44,6 +60,8 @@ hoi-diag diagnose --gt examples/synthetic/ground_truth.json --pred examples/synt
 覆盖率检查人、物和配对是否被预测触达。条件排名只在类别正确的配对上评估真值动作名次。多标签评估提供带掩码的 AP、F1 和校准诊断。
 
 ## 示例报告
+
+[在线查看合成示例报告](https://alanakillove.github.io/hoi-diagnostics/)
 
 [下载离线 HTML](https://raw.githubusercontent.com/AlanAkillove/hoi-diagnostics/main/assets/sample_report.html) 后在本地打开。示例的 19 条分类预测中有 5 条 TP、14 条 FP，其中 4 条为错配。12 条真值中漏检 7 条。CSV 与 JSON 保存逐条判定依据。
 
@@ -68,7 +86,8 @@ hoi-diag diagnose --gt examples/synthetic/ground_truth.json --pred examples/synt
 
 ## 参考文献
 
-- HICO / HICO-DET：Y.-W. Chao 等 — https://arxiv.org/abs/1702.05448
+- HICO · Y.-W. Chao et al., [HICO: A Benchmark for Recognizing Human-Object Interactions in Images](https://openaccess.thecvf.com/content_iccv_2015/papers/Chao_HICO_A_Benchmark_ICCV_2015_paper.pdf), ICCV 2015.
+- HICO-DET · Y.-W. Chao et al., [Learning to Detect Human-Object Interactions](https://arxiv.org/abs/1702.05448), WACV 2018.
 - UPT（Unary-Pairwise Transformer）：F. Z. Zhang 等，CVPR 2022 — https://arxiv.org/abs/2112.01838
 - Diag-HOI 错误类型学：neu-vi/Diag-HOI — https://github.com/neu-vi/Diag-HOI
 - DETR：N. Carion 等，ECCV 2020 — https://arxiv.org/abs/2005.12872

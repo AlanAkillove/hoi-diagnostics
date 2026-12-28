@@ -16,9 +16,9 @@ Optional, test-only: **scikit-learn** (BSD-3-Clause) is used by one test as a nu
 
 ## Referenced works (terminology and protocol definitions only)
 
-- **HICO / HICO-DET** — Y.-W. Chao et al., *HICO: A Benchmark for Recognizing Human-Object Interactions in
-  Images* (ICCV 2015); dataset page arXiv:1702.05448. HICO-DET images and annotations are **not** included;
-  they have their own license terms.
+- HICO · Y.-W. Chao et al., [HICO: A Benchmark for Recognizing Human-Object Interactions in Images](https://openaccess.thecvf.com/content_iccv_2015/papers/Chao_HICO_A_Benchmark_ICCV_2015_paper.pdf), ICCV 2015.
+- HICO-DET · Y.-W. Chao et al., [Learning to Detect Human-Object Interactions](https://arxiv.org/abs/1702.05448), WACV 2018.
+  HICO-DET images and annotations are **not** included.
 - **UPT (Unary-Pairwise Transformer)** — F. Z. Zhang, D. Campbell, S. Gould, CVPR 2022 (arXiv:2112.01838).
   The UPT source code and the official R50 weights are **not** included in this repository.
 - **Diag-HOI error taxonomy** — neu-vi/Diag-HOI (https://github.com/neu-vi/Diag-HOI). The repository ships

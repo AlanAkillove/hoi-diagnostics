@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 this project uses [Semantic Versioning](https://semver.org/).
 
+## 0.1.1 - 2026-12-28
+
+- Fixed image bootstrap denominators for recall, image fraction with TP and paired recall
+  differences against ALL (mean and percentile bounds). Recompute these fields from v0.1.0 runs.
+  Undefined draws are excluded and entirely undefined comparisons return null.
+- Recomputed all 33 UPT-R50 budgets on the frozen 512-source cache with seed 20261228.
+  K=3 recall CI changed from [0.415, 0.481] to [0.405, 0.494]. Point precision, recall and F1,
+  precision and F1 intervals, TP retention and output fractions are unchanged.
+- Corrected the F1 improvement threshold and HICO references. Added an online synthetic
+  report, UPT conversion example and aggregate budget CSV.
+
 ## 0.1.0 - 2026-12-28
 
 First public release candidate.

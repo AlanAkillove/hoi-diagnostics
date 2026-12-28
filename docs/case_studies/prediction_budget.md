@@ -27,7 +27,7 @@ budget K shrinks — and where does the trade-off sit?**
   labels for the retained rows (verified: 0 mismatches), and K = 100 reproduces the archived per-image
   top-100 slice exactly.
 - **Uncertainty**: image-level paired bootstrap over the 512 images (one image = one content group),
-  B = 1000, fixed seed; 2.5/97.5 percentiles; the same resamples are reused across budgets.
+  B = 1000, seed 20261228; 2.5/97.5 percentiles; the same resamples are reused across budgets.
 - **Reproduce with your own predictions**: `hoi-diag budget --gt ... --pred ... --taxonomy ... --output out/
   --budgets 1,2,3,5,10,20,50,100,ALL --bootstrap 1000 --seed 0`. The synthetic demo in this repository
   (`hoi-diag demo`) can be run through the same command; the historical numbers below need the external cache.
@@ -47,18 +47,23 @@ TP/FP/FN come from the `diag_hoi` hard-prediction taxonomy — counting diagnost
 
 ## 4. Main findings
 
+[All 33 budgets and paired intervals (CSV)](budget_metrics.csv) · Recomputed in v0.1.1.
+Each draw uses its own GT total for recall and its own count of images with GT for image coverage.
+Repeated images count repeatedly. Undefined draws are excluded per metric. Paired deltas are
+bootstrap means of K minus ALL on identical draws, with percentile intervals.
+
 | K | kept | TP | precision [95% CI] | recall [95% CI] | F1 [95% CI] | TP retention | kept / ALL |
 |---:|---:|---:|---|---|---|---:|---:|
 | 1 | 512 | 291 | 0.568 [0.525, 0.613] | 0.212 [0.195, 0.228] | 0.308 [0.280, 0.338] | 26.3% | 0.20% |
-| 2 | 1,024 | 491 | 0.480 [0.444, 0.515] | 0.357 [0.331, 0.383] | 0.409 [0.377, 0.442] | 44.4% | 0.39% |
-| **3** | 1,536 | 617 | 0.402 [0.372, 0.431] | 0.448 [0.415, 0.481] | **0.424 [0.395, 0.454]** | 55.8% | 0.59% |
-| 4 | 2,048 | 699 | 0.341 [0.315, 0.366] | 0.508 [0.469, 0.545] | 0.408 [0.382, 0.434] | 63.2% | 0.79% |
-| 5 | 2,560 | 754 | 0.295 [0.272, 0.318] | 0.548 [0.507, 0.591] | 0.383 [0.359, 0.407] | 68.2% | 0.99% |
-| 10 | 5,120 | 939 | 0.183 [0.168, 0.200] | 0.682 [0.626, 0.743] | 0.289 [0.269, 0.309] | 84.9% | 1.97% |
-| 20 | 10,232 | 1,027 | 0.100 [0.091, 0.109] | 0.746 [0.678, 0.815] | 0.177 [0.162, 0.191] | 92.9% | 3.94% |
-| 50 | 25,529 | 1,085 | 0.043 [0.039, 0.047] | 0.789 [0.715, 0.867] | 0.081 [0.074, 0.088] | 98.1% | 9.83% |
-| 100 | 50,121 | 1,102 | 0.022 [0.020, 0.024] | 0.801 [0.725, 0.884] | 0.043 [0.039, 0.047] | 99.6% | 19.29% |
-| ALL | 259,829 | 1,106 | 0.0043 [0.004, 0.005] | 0.804 [0.726, 0.887] | 0.0085 [0.007, 0.010] | 100% | 100% |
+| 2 | 1,024 | 491 | 0.480 [0.444, 0.515] | 0.357 [0.321, 0.394] | 0.409 [0.377, 0.442] | 44.4% | 0.39% |
+| **3** | 1,536 | 617 | 0.402 [0.372, 0.431] | 0.448 [0.405, 0.494] | **0.424 [0.395, 0.454]** | 55.8% | 0.59% |
+| 4 | 2,048 | 699 | 0.341 [0.315, 0.366] | 0.508 [0.462, 0.557] | 0.408 [0.382, 0.434] | 63.2% | 0.79% |
+| 5 | 2,560 | 754 | 0.295 [0.272, 0.318] | 0.548 [0.501, 0.597] | 0.383 [0.359, 0.407] | 68.2% | 0.99% |
+| 10 | 5,120 | 939 | 0.183 [0.168, 0.200] | 0.682 [0.635, 0.728] | 0.289 [0.269, 0.309] | 84.9% | 1.97% |
+| 20 | 10,232 | 1,027 | 0.100 [0.091, 0.109] | 0.746 [0.701, 0.788] | 0.177 [0.162, 0.191] | 92.9% | 3.94% |
+| 50 | 25,529 | 1,085 | 0.043 [0.039, 0.047] | 0.789 [0.749, 0.825] | 0.081 [0.074, 0.088] | 98.1% | 9.83% |
+| 100 | 50,121 | 1,102 | 0.022 [0.020, 0.024] | 0.801 [0.763, 0.836] | 0.043 [0.039, 0.047] | 99.6% | 19.29% |
+| ALL | 259,829 | 1,106 | 0.0043 [0.004, 0.005] | 0.804 [0.766, 0.838] | 0.0085 [0.007, 0.010] | 100% | 100% |
 
 - **Micro F1 peaks at K = 3** (0.424, 95% CI [0.395, 0.454]); top-5 budgets: K=3 (0.424), K=2 (0.409),
   K=4 (0.408), K=5 (0.383), K=6 (0.366). A coarse grid that only tried K=1/5/10 would have stopped at K=5.
@@ -95,9 +100,11 @@ composition tells the same story from the false-positive side:
   (55.8% of TP in the first 3 predictions per image), while the remaining ~99.4% of the output is dominated by
   low-score box-level failures. Precision decays roughly as TP(K)/K because TPs accumulate slowly once the
   confident head of the list is exhausted.
-- F1 is a harmonic balance between precision (1/K-like decay) and recall (saturating growth); its maximum
-  is therefore located where marginal TPs per added prediction fall below the current precision level —
-  here around 3 predictions per image.
+- With T true positives, G ground-truth records and N predictions, F1 = 2T/(G+N).
+  For fixed G and ΔN > 0, cross multiplication shows F1 increases exactly when
+  **ΔT/ΔN > T/(G+N) = F1/2**. Equality leaves F1 unchanged. From K=2 to 3,
+  126/512 ≈ 0.246 exceeds 0.205. From 3 to 4, 82/512 ≈ 0.160 falls below 0.212.
+  These local comparisons explain the neighboring steps. The full sweep establishes the observed maximum.
 - **This is a description of this score distribution and this TP definition, not a deployment setting.**
   The budget maximising F1 depends on calibration, the number of GT interactions per image and the
   per-class AP/ranking requirements of an actual application; K also does not accelerate model inference

@@ -19,6 +19,36 @@ class BudgetTests(unittest.TestCase):
         cls.gt = load_ground_truth(demo_ground_truth(), cls.tax)
         cls.preds = load_predictions(demo_predictions(), cls.tax)
 
+    def _perfect(self, sizes):
+        gt, pred = [], []
+        for image, size in enumerate(sizes):
+            for j in range(max(1, size)):
+                row = dict(image_id=str(image), human_bbox=[0, 0, 10, 20],
+                           object_bbox=[20+j*4, 0, 22+j*4, 2], object_category="cup", action="hold")
+                if size:
+                    gt.append(dict(row, ground_truth_id=f"g{image}-{j}"))
+                pred.append(dict(row, prediction_id=f"p{image}-{j}", score=1.0))
+        return run_budget_analysis(
+            load_ground_truth({"interactions": gt}, self.tax),
+            load_predictions({"predictions": pred}, self.tax), self.tax,
+            [1, "ALL"], bootstrap=1000, seed=0)["metrics"]
+
+    def test_unequal_support_perfect_recall(self):
+        for sizes in ([1, 3], [1, 100, 0]):
+            small, full = self._perfect(sizes)
+            for end in ("low", "high"):
+                self.assertEqual(full["recall_ci_" + end], 1)
+                self.assertEqual(full["image_fraction_with_tp_ci_" + end], 1)
+                self.assertEqual(small["image_fraction_with_tp_ci_" + end], 1)
+            self.assertAlmostEqual(small["delta_recall_ci_low"], 1 / sizes[1] - 1)
+            self.assertEqual(small["delta_recall_ci_high"], 0)
+
+    def test_no_eligible_draws(self):
+        for row in self._perfect([0, 0]):
+            for key in ("recall", "image_fraction_with_tp", "delta_recall"):
+                self.assertIsNone(row[key + "_ci_low"])
+                self.assertIsNone(row[key + "_ci_high"])
+
     def test_parse_budgets(self):
         self.assertEqual(parse_budgets("1,2,5,ALL"), [1, 2, 5, "ALL"])
         self.assertEqual(parse_budgets(" all , 3 "), ["ALL", 3])
