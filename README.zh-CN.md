@@ -5,7 +5,7 @@
 工具仅需 CPU、NumPy 和 Matplotlib。输入预测结果与真值，`hoi-diag` 区分定位、配对和动作错误，并分析每张图保留多少条预测会怎样影响结果。
 
 [![CI](https://github.com/AlanAkillove/hoi-diagnostics/actions/workflows/ci.yml/badge.svg)](https://github.com/AlanAkillove/hoi-diagnostics/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.10–3.12-3157B7)
+![Python](https://img.shields.io/badge/Python-3.10–3.12-08766b)
 [![License](https://img.shields.io/github/license/AlanAkillove/hoi-diagnostics)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/AlanAkillove/hoi-diagnostics)](https://github.com/AlanAkillove/hoi-diagnostics/releases/latest)
 

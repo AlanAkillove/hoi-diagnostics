@@ -5,7 +5,7 @@
 This CPU-only toolkit uses NumPy and Matplotlib. Given scored predictions and ground truth, `hoi-diag` separates localization, pairing and action errors and shows what changes when you keep fewer predictions.
 
 [![CI](https://github.com/AlanAkillove/hoi-diagnostics/actions/workflows/ci.yml/badge.svg)](https://github.com/AlanAkillove/hoi-diagnostics/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.10–3.12-3157B7)
+![Python](https://img.shields.io/badge/Python-3.10–3.12-08766b)
 [![License](https://img.shields.io/github/license/AlanAkillove/hoi-diagnostics)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/AlanAkillove/hoi-diagnostics)](https://github.com/AlanAkillove/hoi-diagnostics/releases/latest)
 

@@ -28,13 +28,13 @@ from .taxonomy import ERROR_TYPES  # noqa: E402
 # visual system
 # ---------------------------------------------------------------------------
 ERROR_COLORS = {
-    "TP": "#16856B",
-    "human_box": "#3975D5",
-    "object_box": "#D58A24",
-    "both_boxes": "#52637C",
-    "association": "#8763C7",
-    "interaction": "#CF5148",
-    "duplicate": "#b07a3a",
+    "TP": "#08766b",
+    "human_box": "#2d5f7c",
+    "object_box": "#c98832",
+    "both_boxes": "#5c6d75",
+    "association": "#cb5737",
+    "interaction": "#9e3b2e",
+    "duplicate": "#8c7456",
 }
 ERROR_LABELS = {
     "TP": "TP (correct)",
@@ -45,13 +45,13 @@ ERROR_LABELS = {
     "interaction": "interaction",
     "duplicate": "duplicate",
 }
-HUMAN = "#3975D5"
-OBJECT = "#D58A24"
-GT = "#16856B"
-INK = "#182333"
-MUTED = "#6b7280"
-GRID = "#e3e7eb"
-CANVAS = "#fbfcfd"
+HUMAN = "#2d5f7c"
+OBJECT = "#c98832"
+GT = "#08766b"
+INK = "#19334a"
+MUTED = "#586c74"
+GRID = "#e5dfd0"
+CANVAS = "#fdfcf8"
 
 
 def apply_style() -> None:
@@ -61,7 +61,8 @@ def apply_style() -> None:
         "axes.titlesize": 10.5,
         "axes.titleweight": "bold",
         "axes.labelsize": 9,
-        "axes.edgecolor": "#9aa3ad",
+        "axes.edgecolor": "#b5ae9e",
+        "axes.facecolor": CANVAS,
         "axes.labelcolor": INK,
         "text.color": INK,
         "xtick.color": MUTED,
@@ -73,8 +74,8 @@ def apply_style() -> None:
         "axes.spines.top": False,
         "axes.spines.right": False,
         "legend.frameon": False,
-        "figure.facecolor": "white",
-        "savefig.facecolor": "white",
+        "figure.facecolor": CANVAS,
+        "savefig.facecolor": CANVAS,
         "svg.fonttype": "path",
     })
 
@@ -144,7 +145,7 @@ def plot_coverage(coverage_summary: dict[str, Any], by_size: Sequence[dict[str, 
     fig, axes = plt.subplots(1, 2 if two_panel else 1, figsize=(10.8 if two_panel else 6.4, 3.5), layout="constrained", squeeze=False)
     ax = axes[0][0]
     y = np.arange(len(metrics))[::-1]
-    colors = [HUMAN, OBJECT, "#5b8fd9", GT]
+    colors = [HUMAN, OBJECT, "#4e898e", GT]
     ax.barh(y, [100 * v for v in vals], color=colors, height=0.64)
     ax.set_yticks(y, labels)
     top = max([100 * v for v in vals] + [1.0])
@@ -176,7 +177,7 @@ def plot_conditional_topk(ranking_summary: dict[str, Any], out_base: Path | str)
     labels = ["Top-1", "Top-3", "Top-5"]
     vals = [(tk[f"top{k}"]["value"] or 0.0) for k in (1, 3, 5)]
     fracs = [tk[f"top{k}"] for k in (1, 3, 5)]
-    bars = list(zip(labels, vals, fracs, ["#16856B", "#5aa877", "#9cc9ad"]))
+    bars = list(zip(labels, vals, fracs, ["#08766b", "#4d9b88", "#9ac6b6"]))
     raw = ranking_summary["raw_all_top1"]
     fig, ax = plt.subplots(figsize=(6.6, 3.5), layout="constrained")
     x = np.arange(len(bars))
@@ -284,7 +285,7 @@ def _draw_person(ax, bbox, color=INK):
                 color=fill, linewidth=0, zorder=2)
 
     shape([(0.25,.5),(.74,.5),(.7,.72),(.8,.94),(.65,.96),(.49,.63),
-           (.37,.95),(.21,.95),(.27,.7)], "#354965")
+           (.37,.95),(.21,.95),(.27,.7)], "#254454")
     for left in (.21, .64):
         shape([(left,.94),(left+.15,.94),(left+.23,.97),(left+.23,.99),(left,.99)], color)
     skin = "#C7805C"
@@ -293,7 +294,7 @@ def _draw_person(ax, bbox, color=INK):
     shape([(.35,.14),(.31,.08),(.34,.04),(.43,.015),(.62,.02),(.69,.055),
            (.65,.084),(.47,.075),(.43,.13)], color)
     shape([(.38,.2),(.5,.23),(.6,.2),(.76,.23),(.84,.34),(.69,.37),
-           (.73,.55),(.23,.55),(.27,.35),(.1,.33),(.2,.24)], "#6389C7")
+           (.73,.55),(.23,.55),(.27,.35),(.1,.33),(.2,.24)], "#4f847c")
     shape([(.11,.33),(.24,.35),(.22,.47),(.26,.55),(.19,.58),(.12,.48)], skin)
     shape([(.71,.37),(.83,.34),(.84,.41),(.98,.38),(.99,.43),(.78,.48)], skin)
 
@@ -364,16 +365,16 @@ def _setup_scene_axes(ax, width: float, height: float, background_image: str | N
         from PIL import Image
         ax.imshow(Image.open(background_image).convert("RGB"))
     else:
-        ax.add_patch(Rectangle((0, 0), width, height, facecolor=CANVAS, edgecolor="#d7dce1", lw=1.0, zorder=0))
+        ax.add_patch(Rectangle((0, 0), width, height, facecolor=CANVAS, edgecolor="#ded8c8", lw=1.0, zorder=0))
         for gx in np.arange(80, width, 80):
-            ax.plot([gx, gx], [0, height], color="#eef1f4", lw=0.6, zorder=1)
+            ax.plot([gx, gx], [0, height], color="#efeae0", lw=0.6, zorder=1)
         for gy in np.arange(80, height, 80):
-            ax.plot([0, width], [gy, gy], color="#eef1f4", lw=0.6, zorder=1)
+            ax.plot([0, width], [gy, gy], color="#efeae0", lw=0.6, zorder=1)
     ax.set_xticks([])
     ax.set_yticks([])
     for sp in ax.spines.values():
         sp.set_visible(True)
-        sp.set_color("#c3c9d0")
+        sp.set_color("#cfc8b7")
     ax.grid(False)
 
 
@@ -406,7 +407,7 @@ def _draw_preds(ax, pred_entries: Iterable[dict[str, Any]], glyphs: bool):
         _rect(ax, hb, fill=False, ec=HUMAN, lw=1.9, zorder=6)
         _rect(ax, ob, fill=False, ec=OBJECT, lw=1.9, zorder=6)
         ax.plot([(hb[0] + hb[2]) / 2, (ob[0] + ob[2]) / 2], [(hb[1] + hb[3]) / 2, (ob[1] + ob[3]) / 2],
-                color="#7954BA", lw=2, zorder=5)
+                color="#cb5737", lw=2, zorder=5)
         tag = f"#{rank + 1} " if len(entries) > 1 else ""
         text = f"{tag}{p['object_category']} / {p['action']}  {p['score']:.2f}"
         step = abs(ax.get_ylim()[0] - ax.get_ylim()[1]) * 0.065
@@ -474,7 +475,7 @@ def render_prediction_case(case: dict[str, Any], out_base: Path | str, width: fl
         handles.append(Patch(facecolor="none", edgecolor=GT, label="GT (dashed)"))
     if handles:
         ax.legend(handles=handles, loc="lower right", fontsize=7, framealpha=0.85, frameon=True,
-                  facecolor="white", edgecolor="#d7dce1")
+                  facecolor=CANVAS, edgecolor="#ded8c8")
     return _save(fig, out_base)
 
 
@@ -494,7 +495,7 @@ def render_scene_comparison(gt_entries: Sequence[dict[str, Any]], pred_entries: 
     from matplotlib.patches import Patch
     axes[1].legend(handles=[Patch(facecolor="none", edgecolor=HUMAN, label="human box"),
                             Patch(facecolor="none", edgecolor=OBJECT, label="object box")],
-                   loc="lower right", fontsize=7, frameon=True, facecolor="white", edgecolor="#d7dce1")
+                   loc="lower right", fontsize=7, frameon=True, facecolor=CANVAS, edgecolor="#ded8c8")
     fig.suptitle(title, fontsize=10.5, fontweight="bold")
     return _save(fig, out_base)
 
@@ -524,7 +525,7 @@ def plot_interaction_schematic(out_base: Path | str) -> list[str]:
     ax.legend(handles=[Patch(facecolor="none", edgecolor=HUMAN, lw=1.8, label="human box"),
                        Patch(facecolor="none", edgecolor=OBJECT, lw=1.8, label="object box"),
                        plt.Line2D([], [], color=INK, lw=1.3, label="interaction line")],
-              loc="lower left", fontsize=7.4, frameon=True, facecolor="white", edgecolor="#d7dce1")
+              loc="lower left", fontsize=7.4, frameon=True, facecolor=CANVAS, edgecolor="#ded8c8")
     return _save(fig, out_base)
 
 
@@ -538,9 +539,9 @@ def plot_budget_curves(metrics: Sequence[dict[str, Any]], out_base: Path | str,
     ks = [str(m["budget"]) for m in metrics]
     x = np.arange(len(ks))
     fig, ax = plt.subplots(figsize=(8.2, 4.3), layout="constrained")
-    for key, color, marker, label in [("precision", "#16856B", "o", "micro precision"),
-                                      ("recall", "#3975D5", "s", "micro recall"),
-                                      ("f1", "#D58A24", "^", "micro F1")]:
+    for key, color, marker, label in [("precision", "#08766b", "o", "micro precision"),
+                                      ("recall", "#2d5f7c", "s", "micro recall"),
+                                      ("f1", "#cb5737", "^", "micro F1")]:
         vals = [np.nan if m.get(key) is None else m.get(key) for m in metrics]
         ax.plot(x, vals, color=color, marker=marker if len(x) <= 14 else None, lw=1.8,
                 ms=4.5, label=label)
@@ -553,8 +554,8 @@ def plot_budget_curves(metrics: Sequence[dict[str, Any]], out_base: Path | str,
         vmax, imax = max(f1s)
         ax.annotate(f"F1 max {vmax:.3f} @ K={ks[imax]}", xy=(imax, vmax), xytext=(0.34, 0.90),
                     textcoords="axes fraction", ha="left", va="center", fontsize=8.4,
-                    color="#b26413", fontweight="bold",
-                    arrowprops=dict(arrowstyle="->", color="#b26413", lw=0.9,
+                    color="#a94326", fontweight="bold",
+                    arrowprops=dict(arrowstyle="->", color="#a94326", lw=0.9,
                                     shrinkA=2, shrinkB=3))
     ax.set_xticks(_budget_ticks(ks), [ks[i] for i in _budget_ticks(ks)])
     ax.set_xlim(-0.7, len(ks) - 0.3)

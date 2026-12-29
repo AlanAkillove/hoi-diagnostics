@@ -30,9 +30,9 @@ ERROR_LABELS = {
 }
 
 CSS = """
-:root { --ink:#182333; --muted:#64707d; --line:#e3e7eb; --card:#f8fafc; --accent:#3157b7; --warn:#8a5a00; }
+:root { --bg:#f7f4ec; --surface:#fdfcf8; --ink:#19334a; --muted:#586c74; --line:#ded8c8; --card:#fdfcf8; --accent:#08766b; --vermilion:#cb5737; --warn:#9c4327; }
 * { box-sizing: border-box; }
-body { margin:0; color:var(--ink); background:#ffffff;
+body { margin:0; color:var(--ink); background:var(--bg);
   font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   line-height: 1.55; font-size: 15px; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 22px 60px; }
@@ -44,32 +44,32 @@ h2 { font-size: 24px; margin: 34px 0 10px; }
 h3 { font-size: 15px; margin: 18px 0 8px; }
 .cards { display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 8px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-.card .v { font-size: 28px; font-weight: 700; }
+.card .v { font-size: 28px; font-weight: 700; color: var(--ink); }
 .card .k { font-size: 14px; color: var(--muted); margin-top: 2px; }
 .card .d { font-size: 13px; color: var(--muted); }
-.callout { border-left: 4px solid var(--accent); background: #f4faf6; padding: 10px 14px; border-radius: 6px; margin: 14px 0; font-size: 13.5px; }
-.callout.warn { border-left-color: #c98a00; background: #fdf8ec; }
+.callout { border-left: 4px solid var(--accent); background: #edf4f1; padding: 10px 14px; border-radius: 6px; margin: 14px 0; font-size: 13.5px; }
+.callout.warn { border-left-color: var(--vermilion); background: #f9eee8; }
 figure { margin: 14px 0 22px; }
-figure img { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; background:#fff; }
+figure img { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; background:var(--surface); }
 figcaption { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
-table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 8px 0 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 8px 0 16px; background: var(--surface); border-radius: 6px; overflow: hidden; }
 th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--line); }
-th { background: #f3f5f7; font-weight: 600; }
+th { background: #efeae0; font-weight: 600; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-.badge { display:inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; background:#eef2f5; color:var(--muted); margin-left:6px; }
-.badge.low { background:#fdf1dc; color: var(--warn); }
+.badge { display:inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; background:#ece7db; color:var(--muted); margin-left:6px; }
+.badge.low { background:#f7e5dc; color: var(--warn); }
 .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 14px; }
 .gallery { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
-.gallery .case { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.gallery .case { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
 .gallery .case img { width: 100%; display:block; }
 .gallery .case .cap { padding: 8px 10px; font-size: 12.5px; color: var(--muted); }
 .gallery .case .cap b { color: var(--ink); }
 .muted { color: var(--muted); font-size: 12.5px; }
 footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: 14px; }
-code { background:#f3f5f7; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+code { background:#efeae0; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
 nav { display:flex; flex-wrap:wrap; gap:8px 20px; margin:18px 0; }
 a { color:var(--accent); font-weight:600; }
-.findings { border-left:4px solid var(--accent); padding-left:18px; margin:24px 0; }
+.findings { border-left:4px solid var(--vermilion); padding-left:18px; margin:24px 0; }
 .findings h2 { margin:0; font-size:20px; }
 .findings ul { margin:6px 0; padding-left:18px; }
 .wrap { overflow-wrap:anywhere; }
